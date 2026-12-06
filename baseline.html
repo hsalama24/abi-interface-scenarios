@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Classic Interface · Numerical display</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet"><style>
+/* VOICE  calm, exact study-materials reference for reviewers
+   IDEA   the study's own task card: orange-ruled prompt above a living room
+   PICTURE the live simulation itself, large, under a modest title
+   COLOUR  ink #172126, warm white, study orange #c96f00 as the one accent
+   TYPE   Inter Tight titles + Inter body; LAYOUT single 960px column, wrapping nav */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11161a);--card:light-dark(#fff,#1a2126);--ink:light-dark(#172126,#e9eef0);--mute:light-dark(#5a6870,#a7b4ba);--line:light-dark(#d9dfe2,#2c363c);--acc:#c96f00;--accs:light-dark(#fff7ec,#2a2016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,44px)}h2{font-size:22px}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--card)}
+.top b{font-size:15px}.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a,.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit}
+.nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav a:focus-visible,.btn:focus-visible,.card a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lede{font-size:17px;color:var(--mute);max-width:68ch;margin:10px 0 0}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:18px 0 20px}
+.meta div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.meta span{display:block;font-size:13px;color:var(--mute)}
+.stage{background:#fff;color:#172126;border-radius:12px;padding:clamp(10px,2vw,18px);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 0}
+.note{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:22px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card .pic{aspect-ratio:16/9;background:#20282d center/cover no-repeat;display:flex;align-items:flex-end;padding:10px}
+.card .pic em{font-style:normal;font-size:13px;background:rgba(255,255,255,.92);color:#172126;border-radius:999px;padding:2px 10px}
+.card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h2{font-size:19px}.card p{margin:0;font-size:15px;color:var(--mute)}
+.card a.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body><div class="top"><b>ABI study · review copies</b><nav class="nav" aria-label="Pages"><a href="index.html">Overview</a><a href="sound-check.html">Audio check</a><a href="baseline.html" aria-current="page">Classic · Numerical display</a><a href="visual-abstract.html">Visual · LED light strip</a><a href="visual-literal.html">Visual · Bar graph</a><a href="auditory-abstract.html">Auditory · Ambient music</a><a href="auditory-literal.html">Auditory · Sound warning</a><a href="combined.html">Combined · Ambient music &amp; LED lights</a></nav></div><main class="wrap"><div class="meta"><div><span>What it shows</span>A wall display showing energy use in kW, the percentage above or below usual use, and a grey gauge marking the Normal range.</div><div><span>Who sees it</span>All participants · first</div></div><div class="stage">
+<div style="margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #d9dfe2;color:#172126"><div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#c96f00">Step 1 of 2 · Task</div><h2 style="margin:4px 0 2px;font-size:22px;line-height:1.3;font-weight:700">Classic Interface (Numerical Display)</h2><div style="font-size:15px;color:#5a6870">Use the interface to bring the room’s energy level back to Normal.</div></div><div style="border:2px solid #c96f00;border-left:8px solid #c96f00;background:#fff7ec;border-radius:10px;padding:14px 18px;margin:12px 0"><p style="margin:0 0 10px;font-size:16px;line-height:1.55">You are a resident of this apartment and are responsible for managing its energy use. It’s a hot afternoon in your city and your living room is using more energy than usual.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">Observe the interface to find out the room’s current energy level.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">The Energy Levels range from Off - Low - <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span> and High. <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span> means close to your usual use (around 0% from your baseline).</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55"><b>TASK:</b> Use the buttons to change the room settings (open/close the window, switch on/off the lights, the AC or the TV) until the interface shows that the energy level is back to <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span>.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">When you are done, select <b>I’m done</b>.</p><p style="margin:0;font-size:16px;line-height:1.55"><span style="font-size:1.15em" aria-hidden="true">⏱️</span> The task is timed.</p></div>
+
+<!-- Energy Display Room Simulator (Baseline), TASK version, for SoSci Survey. Paste into a text element of type "HTML code".
+     Four states: Off / Low / Normal / High (overconsumption). Participants start at High and bring energy use back to Normal.
+     1. Upload room.jpg under "Images and media files", copy its address, and replace room.jpg in the img tag below.
+     2. Settings (thresholds, success, saving) are at the top of the script. The result is saved at start and on "I'm done". -->
+<div class="lroom" id="lroom">
+<style>
+.lroom{max-width:1080px;margin:0 auto;color:#172126;display:grid;gap:12px}
+.lroom *{box-sizing:border-box}
+.lroom [hidden]{display:none!important}
+.lroom .lr-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:#cfc8bd;border:1px solid #d9dfe2;container-type:inline-size;font-size:13px}
+.lroom .lr-room{display:block;width:100%;height:auto}
+.lroom .lr-full{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.lroom .lr-box{position:absolute;pointer-events:none;transition:opacity .45s}
+/* TV */
+.lroom .lr-screen{background:linear-gradient(128deg,#2c3438 0,#101315 34%,#050607 52%,#14181a 76%,#22292c 100%);box-shadow:inset 0 0 0 1px #000;opacity:0}
+.lroom .lr-screen::after{content:"";position:absolute;left:4%;top:0;width:30%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.07) 50%,rgba(255,255,255,0));transform:skewX(-14deg)}
+.lroom .lr-standby{border-radius:50%;background:#ff3b2f;box-shadow:0 0 4px 1px rgba(255,60,40,.8);opacity:0}
+.lroom .lr-flash{background:#e8f1ff;opacity:0;mix-blend-mode:screen}
+.lroom .lr-flash.go{animation:lrFlash .5s ease-out}
+@keyframes lrFlash{0%{opacity:.7}100%{opacity:0}}
+/* AC */
+.lroom .lr-acdisp{background:#f3f3f0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:-.02em;color:#2f86d6;font-size:max(5px,.8cqw);font-variant-numeric:tabular-nums;opacity:1}
+.lroom .lr-acled{border-radius:50%;background:#33c46a;box-shadow:0 0 3px 1px rgba(51,196,106,.8)}
+.lroom .lr-flap{background:linear-gradient(#f6f6f3,#e3e3df);border-radius:0 0 30% 30%/0 0 100% 100%;box-shadow:0 1px 1px rgba(0,0,0,.15);transform-origin:top;transition:transform .6s,opacity .6s}
+.lroom .lr-air{background-repeat:repeat-y;background-size:100% 50%;animation:lrAir 2.2s linear infinite}
+@keyframes lrAir{from{background-position:0 0}to{background-position:0 100%}}
+/* lights */
+.lroom .lr-fix{background:#cdc8bf;opacity:0}
+.lroom .lr-warm{border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,180,.45),rgba(255,226,180,0));mix-blend-mode:screen}
+.lroom .lr-dim{background:#3a3226;transition:opacity .6s}
+.lroom .lr-night{background:#0a1020;opacity:0;transition:opacity 1s}
+.lroom .lr-nsky{background:linear-gradient(#070d22,#16224a 70%,#3b3550);opacity:0;transition:opacity 1s}
+/* windows */
+.lroom .lr-pane{position:absolute;top:0;height:100%;width:50%;border:max(2px,.32cqw) solid #2a2d2f;background:linear-gradient(118deg,rgba(165,195,222,.38),rgba(255,255,255,.16) 36%,rgba(165,195,222,.3) 58%,rgba(255,255,255,.08));transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.lroom .lr-pane::after{content:"";position:absolute;left:8%;top:0;width:18%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-12deg)}
+.lroom .lr-pane.l{left:0;transform-origin:left}.lroom .lr-pane.r{right:0;transform-origin:right}
+.lroom .lr-pane.full{width:100%}
+.lroom .lr-win.open .lr-pane{transform:scaleX(0)}
+.lroom .lr-heat{background-repeat:repeat-x;background-size:50% 100%;animation:lrHeat 3s linear infinite}
+@keyframes lrHeat{from{background-position:0 0}to{background-position:100% 0}}
+/* LED */
+.lroom .lr-glow{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.lroom .lr-glow img{position:absolute;left:0;top:0;width:100%;height:100%}
+/* clickable objects */
+.lroom .lr-hot{position:absolute;background:transparent;border:2px dashed transparent;border-radius:8px;cursor:pointer;padding:0}
+.lroom .lr-hot:hover{border-color:rgba(23,33,38,.45);background:rgba(255,255,255,.07)}
+/* on-image controls */
+.lroom .lr-pin{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.5em;padding:.38em .75em .38em .4em;border-radius:999px;background:rgba(255,255,255,.9);color:#172126;border:1px solid rgba(23,33,38,.15);box-shadow:0 4px 14px rgba(0,0,0,.18);font:inherit;font-size:max(10px,1.15cqw);font-weight:600;white-space:nowrap;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .15s}
+.lroom .lr-pin:hover{transform:translate(-50%,-50%) scale(1.05)}
+.lroom .lr-pin:active{transform:translate(-50%,-50%) scale(.96)}
+.lroom .lr-pin .ic{width:1.9em;height:1.9em;border-radius:50%;background:#e9ecee center/62% no-repeat;flex:none;transition:background-color .25s}
+.lroom .lr-pin .st{font-weight:500;color:#5a6870}
+.lroom .lr-pin[aria-pressed=true] .ic{background-color:#ffd27a}
+.lroom .lr-pin[aria-pressed=true] .st{color:#172126}
+.lroom .lr-pin.hint::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(255,255,255,.9);animation:lrRing 1.8s ease-out infinite}
+@keyframes lrRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.lroom .lr-pin.bump{animation:lrBump .45s ease-out}
+@keyframes lrBump{0%{box-shadow:0 0 0 0 rgba(255,210,122,.9)}100%{box-shadow:0 0 0 14px rgba(255,210,122,0)}}
+.lroom .lr-acgrp{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.3em;font-size:max(10px,1.15cqw)}
+.lroom .lr-acgrp .lr-pin{position:relative;transform:none}
+.lroom .lr-acgrp .lr-pin:hover{transform:scale(1.05)}
+.lroom .lr-tbtn{font:inherit;font-weight:700;width:2.1em;height:2.1em;border-radius:50%;border:1px solid rgba(23,33,38,.15);background:rgba(255,255,255,.9);color:#172126;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:inline-flex;align-items:center;justify-content:center}
+.lroom .lr-tbtn[disabled]{opacity:.45;cursor:default}
+/* wall energy display (drawn in image pixels, then scaled to the picture) */
+.lroom .lr-world{position:absolute;left:0;top:0;width:1774px;height:887px;transform-origin:0 0;pointer-events:none}
+.lroom .ihd{width:320px;height:200px;padding:9px;border-radius:12px;background:linear-gradient(145deg,#2a2f33,#14181b);box-shadow:0 0 0 1px #0b0d0e}
+.lroom .lr-world .ihd{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 1px #0b0d0e,10px 14px 22px rgba(0,0,0,.28)}
+.lroom .ihd-scr{height:100%;border-radius:6px;background:radial-gradient(120% 90% at 20% 0,#17252c,#0b1114 70%);color:#e9f1f4;padding:10px 14px;display:grid;grid-template-rows:auto 1fr auto auto auto;gap:5px;font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+.lroom .ihd-top{display:flex;justify-content:space-between;font-size:13px;color:#9fb3bb;letter-spacing:.04em;text-transform:uppercase}
+.lroom .ihd-main{display:flex;align-items:baseline;gap:8px}
+.lroom .ihd-main b{font-size:58px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.lroom .ihd-main span{font-size:18px;color:#9fb3bb;font-weight:600}
+.lroom .ihd-row{display:flex;align-items:center;gap:10px;font-size:14px;color:#c9d6db}
+.lroom .ihd-pill{display:none;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;background:#4b5a61;color:#fff}
+.lroom .ihd-pill.low{background:#3f7fa6}.lroom .ihd-pill.normal{background:#2f8a57}.lroom .ihd-pill.high{background:#d23b2c}
+.lroom .ihd-bar{height:8px;border-radius:4px;background:linear-gradient(90deg,#3c4a50 0,#2f8a57 25%,#2f8a57 45%,#e0a23a 65%,#d23b2c 100%);position:relative}
+.lroom .ihd-bar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#fff;transition:left .5s}
+.lroom .ihd-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#8aa0a8}
+.lroom .ihd-spark{width:170px;height:22px}
+.lroom .lr-close{display:grid;gap:6px;justify-items:start}
+.lroom .lr-closel{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5a6870}
+.lroom .lr-close .ihd{max-width:100%}
+/* scenes */
+/* readout */
+.lroom .lr-readout{position:absolute;left:1.2%;top:2%;display:flex;gap:.8em;align-items:center;font-size:max(10px,1.05cqw);font-variant-numeric:tabular-nums;background:rgba(12,16,18,.74);color:#eef3f5;border-radius:8px;padding:.45em .8em}
+.lroom .lr-pill{padding:.15em .65em;border-radius:999px;font-weight:700;font-size:.9em}
+.lroom .lr-pill.none{background:#5a6870;color:#fff}.lroom .lr-pill.low{background:#3f7fa6;color:#fff}.lroom .lr-pill.normal{background:#2f8a57;color:#fff}.lroom .lr-pill.high{background:#c9372a;color:#fff}
+/* panel below */
+.lroom .lr-card{background:#fff;border:1px solid #d9dfe2;border-radius:12px;padding:12px 16px;display:grid;gap:10px}
+.lroom .lr-rowl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.lroom .lr-meter{display:grid;gap:5px;flex:1 1 280px;min-width:0}
+.lroom .lr-bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#3a3d40 0,#f1ece2 9%,#fbf7f0 40%,#ffa070 68%,#ff2a1f 100%);position:relative;border:1px solid #d9dfe2}
+.lroom .lr-bar b{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:#172126;transition:left .4s}
+.lroom .lr-bl{display:flex;justify-content:space-between;font-size:11px;color:#5a6870}
+.lroom .lr-led{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#5a6870}
+.lroom .lr-led b{color:#172126}
+.lroom .lr-sw{width:14px;height:14px;border-radius:50%;border:1px solid #c9cdd0;background:#33363a}
+.lroom .lr-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border-top:1px solid #e6eaec;padding-top:10px}
+.lroom .lr-check{display:inline-flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}
+.lroom .lr-log{font-size:12px;color:#5a6870}
+.lroom .lr-btn{font:inherit;font-size:13px;font-weight:600;border-radius:10px;padding:8px 12px;cursor:pointer;border:1px solid #d9dfe2;background:#f5f7f8;color:#172126}
+.lroom .lr-copy{width:100%;height:110px;font-family:monospace;font-size:11px;border:1px solid #d9dfe2;border-radius:8px}
+.lroom button:focus-visible,.lroom input:focus-visible{outline:2px solid #c96f00;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lroom .lr-air,.lroom .lr-heat,.lroom .lr-pin.hint::before{animation:none}.lroom .lr-pane,.lroom .lr-flap{transition:none}}
+@container (max-width:620px){.lroom .lr-pin [data-t],.lroom .lr-pin .st{display:none}.lroom .lr-pin{padding:.3em;font-size:12px}.lroom .lr-pin .ic{width:2.2em;height:2.2em}.lroom .lr-acgrp{font-size:12px}.lroom .lr-readout{font-size:10px}}
+/* task mode */
+.lroom .lr-task{background:#fff;border:1px solid #d9dfe2;border-left:4px solid #c96f00;border-radius:12px;padding:12px 16px;display:grid;gap:4px}
+.lroom .lr-tlabel{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#c96f00}
+.lroom .lr-task p{margin:0;font-size:15px;line-height:1.5;max-width:75ch}
+.lroom .lr-start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(12,16,18,.45);backdrop-filter:blur(2px)}
+.lroom .lr-startbtn{font:inherit;font-size:max(14px,1.6cqw);font-weight:700;padding:.8em 1.6em;border-radius:999px;border:0;background:#fff;color:#172126;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.lroom .lr-toast{position:absolute;left:50%;top:4%;transform:translateX(-50%);max-width:80%;padding:.6em 1.1em;border-radius:999px;background:rgba(18,22,25,.86);color:#fff;font-size:max(11px,1.2cqw);font-weight:600;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.lroom .lr-toast.show{opacity:1}
+.lroom.locked .lr-pin,.lroom.locked .lr-tbtn,.lroom.locked .lr-hot{pointer-events:none;opacity:.55}
+.lroom .lr-donerow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.lroom .lr-done{font:inherit;font-size:15px;font-weight:700;padding:10px 22px;border-radius:10px;border:0;background:#172126;color:#fff;cursor:pointer}
+.lroom .lr-done[disabled]{opacity:.4;cursor:default}
+.lroom .lr-thanks{font-size:14px;color:#2f6b4a;font-weight:600}
+.lroom .ihd-top,.lroom .ihd-foot{display:none}
+.lroom .ihd-bar{height:16px;border-radius:8px;border:1px solid #56626a;margin-bottom:16px}
+.lroom .ihd-bar i{top:-5px;width:5px;height:24px;background:#fff;box-shadow:0 0 0 1px #101416}
+.lroom .ihd-nl{position:absolute;top:19px;transform:translateX(-50%);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cfd8dc;white-space:nowrap}
+.lroom .ihd-scr{display:flex;flex-direction:column;justify-content:center;gap:10px;background:#101416}
+.lroom .ihd-row{justify-content:flex-start}
+.lroom .ihd-pct{font-size:30px;font-weight:700;color:#e9f1f4;letter-spacing:-.01em}
+</style>
+
+<div class="lr-stage" id="lrStage">
+<img class="lr-room" src="room.jpg" alt="Living room with a wall-mounted energy display">
+<div class="lr-box lr-screen" id="lrTvOff" style="left:53.33%;top:39.23%;width:14.54%;height:24.46%;clip-path:polygon(.9% 19.4%,99.1% .9%,98.7% 99.2%,1.2% 85.7%)"></div>
+<div class="lr-box lr-flash" id="lrTvFlash" style="left:53.33%;top:39.23%;width:14.54%;height:24.46%;clip-path:polygon(.9% 19.4%,99.1% .9%,98.7% 99.2%,1.2% 85.7%)"></div>
+<div class="lr-box lr-standby" id="lrStandby" style="left:60.45%;top:61.55%;width:.3%;height:.6%"></div>
+<div class="lr-box lr-flap" id="lrFlap" style="left:61.8%;top:33.6%;width:8.9%;height:3%"></div>
+<div class="lr-box lr-acdisp" id="lrAcDisp" style="left:67.45%;top:28.2%;width:1.75%;height:2%"></div>
+<div class="lr-box lr-acled" id="lrAcLed" style="left:69.5%;top:29%;width:.3%;height:.6%"></div>
+<div class="lr-box lr-fix" data-fix="1" style="left:33%;top:16.6%;width:10.3%;height:7.6%;border-radius:50%"></div>
+<div class="lr-box lr-fix" data-fix="1" style="left:13.5%;top:10.9%;width:2.6%;height:2.1%"></div>
+<div class="lr-box lr-fix" data-fix="1" style="left:60.6%;top:21.9%;width:2.4%;height:1.6%"></div>
+<div class="lr-box lr-fix" data-fix="1" style="left:79.4%;top:5%;width:3.6%;height:2.5%"></div>
+<div class="lr-box lr-fix" data-fix="1" style="left:17.1%;top:27.7%;width:1.4%;height:1.2%"></div>
+<div class="lr-box lr-fix" data-fix="1" style="left:49.3%;top:31.8%;width:1.6%;height:1.1%"></div>
+<div class="lr-box lr-nsky" style="left:17.6%;top:39%;width:20.1%;height:19.3%"></div>
+<div class="lr-box lr-nsky" style="left:42.3%;top:40.8%;width:7.9%;height:25.2%"></div>
+<div class="lr-box lr-win" id="lrWin1" style="left:17.6%;top:39%;width:20.1%;height:19.3%"><div class="lr-pane l"></div><div class="lr-pane r"></div></div>
+<div class="lr-box lr-win" id="lrWin2" style="left:42.3%;top:40.8%;width:7.9%;height:25.2%"><div class="lr-pane l full"></div></div>
+<div class="lr-full lr-dim" id="lrDim"></div>
+<div class="lr-full lr-night" id="lrNight"></div>
+<div class="lr-box lr-warm" data-warm="1" style="left:26%;top:5%;width:24%;height:34%"></div>
+<div class="lr-box lr-warm" data-warm="1" style="left:72%;top:-6%;width:18%;height:22%"></div>
+<div class="lr-box lr-warm" data-warm="1" style="left:9%;top:3%;width:12%;height:18%"></div>
+<div class="lr-box lr-air" id="lrAir" style="left:62%;top:37.5%;width:9%;height:8%"></div>
+<div class="lr-box lr-heat" id="lrHeat" style="left:20%;top:44%;width:28%;height:16%"></div>
+<div class="lr-world" id="lrWorld"><div class="ihd" id="lrIhdWall"><div class="ihd-scr"><div class="ihd-top"><span class="ihd-title"></span><span class="ihd-clock"></span></div><div class="ihd-main"><b class="ihd-kw">0.00</b><span>kW</span></div><div class="ihd-row"><span class="ihd-pill"></span><span class="ihd-pct"></span></div><div class="ihd-bar"><i class="ihd-mark"></i></div><div class="ihd-foot"><span class="ihd-trend"></span><img class="ihd-spark" alt=""></div></div></div></div>
+
+<button type="button" class="lr-hot" data-act="lights" tabindex="-1" style="left:32%;top:14%;width:12.5%;height:12%"></button>
+<button type="button" class="lr-hot" data-act="ac" tabindex="-1" style="left:60.8%;top:26%;width:10.6%;height:11.5%"></button>
+<button type="button" class="lr-hot" data-act="tv" tabindex="-1" style="left:53.3%;top:39.3%;width:14.6%;height:24.4%"></button>
+<button type="button" class="lr-hot" data-act="win" tabindex="-1" style="left:17%;top:38%;width:21%;height:21%"></button>
+
+<button type="button" class="lr-pin hint" id="lrPinLights" data-act="lights" style="left:38.1%;top:28.5%"><span class="ic" data-icon="bulb"></span><span data-t="lights"></span><span class="st"></span></button>
+<span class="lr-acgrp" style="left:57.5%;top:24%">
+<button type="button" class="lr-tbtn" id="lrTDown" aria-label="Lower temperature">−</button>
+<button type="button" class="lr-pin hint" id="lrPinAc" data-act="ac"><span class="ic" data-icon="ac"></span><span data-t="ac"></span><span class="st"></span></button>
+<button type="button" class="lr-tbtn" id="lrTUp" aria-label="Raise temperature">+</button>
+</span>
+<button type="button" class="lr-pin hint" id="lrPinTv" data-act="tv" style="left:60.6%;top:68.5%"><span class="ic" data-icon="tv"></span><span data-t="tv"></span><span class="st"></span></button>
+<button type="button" class="lr-pin hint" id="lrPinWin" data-act="win" style="left:27.7%;top:60.5%"><span class="ic" data-icon="win"></span><span data-t="win"></span><span class="st"></span></button>
+
+<div class="lr-toast" id="lrToast" role="status"></div>
+<div class="lr-start" id="lrStart"><button type="button" class="lr-startbtn" id="lrStartBtn"></button></div>
+</div>
+
+<div class="lr-card">
+<div class="lr-donerow" id="lrDoneRow"><button type="button" class="lr-done" id="lrDone"></button><span class="lr-thanks" id="lrThanks" hidden></span></div>
+<div class="lr-rowl">
+</div>
+<div class="lr-close" id="lrClose"><span class="lr-closel" id="lrCloseL"></span><div class="ihd" id="lrIhdClose" aria-live="polite"><div class="ihd-scr"><div class="ihd-top"><span class="ihd-title"></span><span class="ihd-clock"></span></div><div class="ihd-main"><b class="ihd-kw">0.00</b><span>kW</span></div><div class="ihd-row"><span class="ihd-pill"></span><span class="ihd-pct"></span></div><div class="ihd-bar"><i class="ihd-mark"></i></div><div class="ihd-foot"><span class="ihd-trend"></span><img class="ihd-spark" alt=""></div></div></div></div>
+<div class="lr-foot" id="lrTools">
+<label class="lr-check"><input type="checkbox" id="lrHide"> <span id="lrHideL"></span></label>
+<span class="lr-rowl"><span class="lr-log" id="lrCount"></span>
+<button type="button" class="lr-btn" id="lrCopy"></button>
+<button type="button" class="lr-btn" id="lrClear"></button></span>
+<textarea class="lr-copy" id="lrCopyBox" readonly hidden aria-label="Session log"></textarea>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  "use strict";
+  // ---------- settings ----------
+  var SHOW_CLOSEUP = true;      // also show a readable close-up of the wall display below the picture
+  var RESEARCHER_TOOLS = false; // true shows the "hide readout" switch and session log (for piloting, not for participants)
+  var TASK_MODE = true;         // task: start at Hot afternoon, participant clicks "I'm done"
+  var COMFORT_AC = false;       // true = the AC cannot be switched off during the task
+  // success = the room ends at Normal; outcome = correct / not_enough (still High) / too_far (Low or Off)
+  var SAVE_TASK = "";           // internal variable ID for the task result, e.g. "A203_04" (saved at start and on "I'm done")
+  var START = "hot";            // starting room: "hot" (window open, AC at 20°C, lights and TV on)
+  var SAVE_STATE = "";          // optional: internal variable ID for the final room state, e.g. "A203_01"
+  var SAVE_KW = "";             // optional: internal variable ID for the final energy use in kW
+  var SAVE_LOG = "";            // optional: internal variable ID for every action with its time
+
+  // ---------- energy model (kW) ----------
+  var KW = { lights: 0.15, tv: 0.12, ac: 1.1 };   // AC figure is at 24 degrees
+  var WINDOW_PENALTY = 0.9;                        // extra AC load while a window is open
+  var USUAL = 1.4;                                 // a typical afternoon for this home
+  // night: true = evening light, false = daylight, null = keep the current time of day
+  var PRESETS = {
+    hot:   { night: false, lights: true, tv: true, ac: true, win: true, temp: 20 },
+    night: { night: true, lights: true, tv: true, ac: true, win: false, temp: 24 },
+    off:   { night: null, lights: false, tv: false, ac: false, win: false, temp: 24 }
+  };
+  function energy(s) {
+    var kw = 0;
+    if (s.lights) kw += KW.lights;
+    if (s.tv) kw += KW.tv;
+    if (s.ac) { kw += KW.ac * (1 + (24 - s.temp) * 0.07); if (s.win) kw += WINDOW_PENALTY; }
+    return kw;
+  }
+  // ---------- four energy states ----------
+  // Off = 0 kW; Low = below LOW_MAX_KW; Normal = LOW_MAX_KW to NORMAL_MAX_KW; High (overconsumption) = above NORMAL_MAX_KW
+  var LOW_MAX_KW = 1.2, NORMAL_MAX_KW = 1.6;   // Normal = usual use (1.4 kW) plus or minus about 15%
+  function state4(kw) { return 0.001 > kw ? "off" : (LOW_MAX_KW > kw ? "low" : (NORMAL_MAX_KW >= kw ? "normal" : "high")); }
+  function toV(kw) { return { off: 0, low: 0.25, normal: 0.5, high: 1 }[state4(kw)]; }   // 0 = off, 0.25 = low, 0.5 = normal, 1 = high
+
+  var TXT = {
+    en: { lights: "Lights", tv: "TV", ac: "AC", win: "Window", on: "On", offS: "Off", open: "Open", closed: "Closed",
+          scenes: "Scenes", hot: "Afternoon", night: "Night", off: "All off",
+          ihdTitle: "Home energy", ihdTrend: "Last minute", ihdNone: "Nothing on", closeL: "Close-up of the wall display", am: "3:10 PM", pm: "9:30 PM",
+          b0: "nothing on", b1: "usual", b2: "+85%", vs: "vs usual", none: "No use", normalS: "Normal", lowS: "Low", gaugeL: "Normal", high: "High",
+          start: "Start the task", done: "I'm done", keepAc: "It's too hot outside to switch the AC off. Try something else.",
+          thanks: "Task finished. This is a review copy, so nothing is saved. Press Restart to try again.",
+          hide: "Hide close-up", events: " events logged", copy: "Copy session log", clear: "Clear log", copied: "Copied" },
+  };
+  var L = TXT.en;
+  var root = document.getElementById("lroom");
+  function el(id) { return document.getElementById(id); }
+  function all(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function show(node, on, max) { node.style.opacity = on ? (max === undefined ? 1 : max) : 0; }
+
+  // ---------- generated images (brackets written as %3C %3E for the survey HTML checker) ----------
+  var LT = "%3C", GT = "%3E";
+  var PATH = "M-12,-15 L219,268 L258,270 L268,285 L905,321 L1300,206 L1500,139 L1790,42";
+  function tag(n, a, inner) { return LT + n + " " + a + (inner ? GT + inner + LT + "/" + n + GT : "/" + GT); }
+  function svg(vb, inner, fit) { return "data:image/svg+xml," + tag("svg", "xmlns='http://www.w3.org/2000/svg' viewBox='" + vb + "'" + (fit ? "" : " preserveAspectRatio='none'"), inner); }
+  function blur(id, sd) { return tag("filter", "id='" + id + "' filterUnits='userSpaceOnUse' x='-300' y='-300' width='2400' height='1500'", tag("feGaussianBlur", "stdDeviation='" + sd + "'")); }
+  function strip(a) { return tag("path", "d='" + PATH + "' fill='none' " + a); }
+  function glow(c, core) {
+    return svg("0 0 1774 887", tag("defs", "", blur("a", 42) + blur("b", 12) + blur("c", 3)) +
+      strip("stroke='" + c + "' stroke-width='150' filter='url(%23a)' opacity='.22' transform='translate(0 46)'") +
+      strip("stroke='" + c + "' stroke-width='40' filter='url(%23b)' opacity='.75' transform='translate(0 8)'") +
+      strip("stroke='" + core + "' stroke-width='8' filter='url(%23c)'") +
+      strip("stroke='" + core + "' stroke-width='3.5'"));
+  }
+  function waves(vertical, color) {
+    var s = "";
+    for (var i = 0; 5 > i; i++) {
+      var p = 10 + i * 20;
+      s += tag("path", "d='" + (vertical ? "M" + p + " 0 q8 25 0 50 t0 50" : "M0 " + p + " q25 -8 50 0 t50 0") +
+        "' fill='none' stroke='" + color + "' stroke-width='1.8' stroke-linecap='round' opacity='.6'");
+    }
+    return svg("0 0 100 100", s);
+  }
+  var ICONS = {
+    bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z",
+    tv: "M3 6h18v12H3zM8 21h8M12 18v3",
+    ac: "M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2",
+    win: "M4 3h16v18H4zM12 3v18M4 12h16",
+    sun: "M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+    alert: "M12 3l10 18H2zM12 10v5M12 18v.5",
+    power: "M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0",
+    moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"
+  };
+  function icon(name, color) {
+    return "url(\"" + svg("0 0 24 24", tag("path", "d='" + ICONS[name] + "' fill='none' stroke='" + color + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'"), true) + "\")";
+  }
+  all("[data-icon]").forEach(function (n) {
+    n.style.backgroundImage = icon(n.getAttribute("data-icon"), "rgb(23,33,38)");
+  });
+  el("lrAir").style.backgroundImage = "url(\"" + waves(true, "rgb(120,170,220)") + "\")";
+  el("lrHeat").style.backgroundImage = "url(\"" + waves(false, "rgb(235,150,70)") + "\")";
+
+  // ---------- state ----------
+  function clone(a) { return { night: !!a.night, lights: a.lights, ac: a.ac, tv: a.tv, win: a.win, temp: a.temp }; }
+  var S = clone(PRESETS[START] || PRESETS.normal), t0 = Date.now(), log = [], busy = false, prevTv = S.tv;
+
+  function stateOf(v) { return v > 0.75 ? "high" : (v > 0.4 ? "normal" : (v > 0.004 ? "low" : "none")); }
+  function lightOf(v) { return v > 0.004 ? (v >= 0.75 ? "red" : "white") : "off"; }
+  function level(v) { return v > 0.004 ? Math.min(1, 0.15 + 1.7 * v) : 0; }   // low = dimmer
+  function swatch(v) {
+    var u = Math.max(0, (v - 0.5) / 0.5), a = u > 0.5 ? [255, 140, 80] : [255, 248, 238], b = u > 0.5 ? [255, 26, 18] : [255, 140, 80], k = u > 0.5 ? (u - 0.5) * 2 : u * 2;
+    return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * k); }).join(",") + ")";
+  }
+
+  // ---------- wall energy display ----------
+  // corners of the display on the wall, in image pixels (top-left, top-right, bottom-right, bottom-left)
+  var QUAD = [[1440, 319.5], [1700, 276.7], [1700, 508.9], [1440, 501.2]];
+  function solve(M, b) {
+    var n = b.length, i, j, k;
+    for (i = 0; n > i; i++) {
+      var p = i;
+      for (j = i + 1; n > j; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j;
+      var tr = M[i]; M[i] = M[p]; M[p] = tr; var tb = b[i]; b[i] = b[p]; b[p] = tb;
+      for (j = i + 1; n > j; j++) {
+        var f = M[j][i] / M[i][i];
+        for (k = i; n > k; k++) M[j][k] -= f * M[i][k];
+        b[j] -= f * b[i];
+      }
+    }
+    var x = [];
+    for (i = n - 1; i >= 0; i--) {
+      var sum = b[i];
+      for (k = i + 1; n > k; k++) sum -= M[i][k] * x[k];
+      x[i] = sum / M[i][i];
+    }
+    return x;
+  }
+  function homography(w, h, q) {
+    var src = [[0, 0], [w, 0], [w, h], [0, h]], M = [], b = [];
+    for (var i = 0; 4 > i; i++) {
+      var x = src[i][0], y = src[i][1], X = q[i][0], Y = q[i][1];
+      M.push([x, y, 1, 0, 0, 0, -X * x, -X * y]); b.push(X);
+      M.push([0, 0, 0, x, y, 1, -Y * x, -Y * y]); b.push(Y);
+    }
+    var t = solve(M, b);
+    return "matrix3d(" + [t[0], t[3], 0, t[6], t[1], t[4], 0, t[7], 0, 0, 1, 0, t[2], t[5], 0, 1].join(",") + ")";
+  }
+  el("lrIhdWall").style.transform = homography(320, 200, QUAD);
+  function fit() { el("lrWorld").style.transform = "scale(" + (el("lrStage").clientWidth / 1774) + ")"; }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(el("lrStage")); else window.addEventListener("resize", fit);
+
+  var curKw = 0, targetKw = 0, raf = 0, last = 0, hist = [];
+  function paintKw(kw) { all(".ihd-kw").forEach(function (n) { n.textContent = kw.toFixed(2); }); }
+  function frame(tm) {
+    var d = targetKw - curKw, dt = last ? Math.min(100, tm - last) : 16;
+    last = tm;
+    curKw = Math.abs(d) > 0.005 ? curKw + d * (1 - Math.exp(-dt / 220)) : targetKw;
+    paintKw(curKw);
+    if (curKw === targetKw) { raf = 0; last = 0; } else { raf = requestAnimationFrame(frame); }
+  }
+  function spark() {
+    hist.push(targetKw);
+    if (hist.length > 60) hist.shift();
+    var n = hist.length, pts = hist.map(function (k, i) {
+      var x = n > 1 ? (i / (n - 1)) * 170 : 170, y = 21 - Math.min(1, k / 3) * 19;
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    var st = stateOf(toV(targetKw)), col = st === "high" ? "rgb(240,90,70)" : st === "normal" ? "rgb(90,200,140)" : st === "low" ? "rgb(110,170,210)" : "rgb(140,160,168)";
+    var url = svg("0 0 170 22", tag("polyline", "points='" + (n > 1 ? pts : "0,21 170,21") + "' fill='none' stroke='" + col + "' stroke-width='2' stroke-linejoin='round'"));
+    all(".ihd-spark").forEach(function (im) { im.src = url; });
+  }
+  setInterval(spark, 1000);
+
+  // ---------- render ----------
+  function pin(id, on, stText) {
+    var n = el(id);
+    n.setAttribute("aria-pressed", on ? "true" : "false");
+    n.querySelector(".st").textContent = stText;
+  }
+  function render() {
+    var kw = energy(S), v = toV(kw), st = stateOf(v), lt = lightOf(v), c = swatch(v);
+    var pct = Math.round((kw / USUAL - 1) * 100);
+    // lights
+    all("[data-fix]").forEach(function (n) { show(n, !S.lights, 0.95); });
+    all("[data-warm]").forEach(function (n) { show(n, S.lights); });
+    el("lrDim").style.opacity = S.night ? 0 : (S.lights ? 0 : 0.14);
+    el("lrNight").style.opacity = S.night ? (S.lights ? 0.52 : 0.74) : 0;
+    all(".lr-nsky").forEach(function (n) { show(n, S.night, 0.95); });
+    // TV
+    show(el("lrTvOff"), !S.tv); show(el("lrStandby"), !S.tv);
+    if (S.tv ? !prevTv : false) { var f = el("lrTvFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+    prevTv = S.tv;
+    // AC
+    el("lrFlap").style.transform = S.ac ? "scaleY(.35)" : "scaleY(1)";
+    el("lrFlap").style.opacity = S.ac ? 0.25 : 1;
+    el("lrAcDisp").textContent = S.ac ? S.temp + "°" : "";
+    show(el("lrAcLed"), S.ac); show(el("lrAir"), S.ac, 0.5);
+    el("lrTDown").disabled = !S.ac || 18 >= S.temp;
+    el("lrTUp").disabled = !S.ac || S.temp >= 28;
+    // windows
+    el("lrWin1").classList.toggle("open", S.win); el("lrWin2").classList.toggle("open", S.win);
+    show(el("lrHeat"), S.win, 0.65);
+    // on-image controls
+    pin("lrPinLights", S.lights, S.lights ? L.on : L.offS);
+    pin("lrPinTv", S.tv, S.tv ? L.on : L.offS);
+    pin("lrPinAc", S.ac, S.ac ? S.temp + "°C" : L.offS);
+    pin("lrPinWin", S.win, S.win ? L.open : L.closed);
+    // wall display
+    all(".ihd-pill").forEach(function (n) { n.className = "ihd-pill " + st; n.textContent = ""; });
+    all(".ihd-pct").forEach(function (n) { n.textContent = kw > 0 ? (pct >= 0 ? "+" : "−") + Math.abs(pct) + "%" : ""; });
+    all(".ihd-mark").forEach(function (n) { n.style.left = "calc(" + (Math.min(1, kw / GAUGE_MAX_KW) * 100).toFixed(1) + "% - 2px)"; });
+    all(".ihd-clock").forEach(function (n) { n.textContent = S.night ? L.pm : L.am; });
+    targetKw = kw;
+    if (!raf) raf = requestAnimationFrame(frame);
+    save(kw, v);
+  }
+  function save(kw, v) {
+    var f, ds = stateOf(v), st = "night=" + (S.night ? 1 : 0) + ";lights=" + (S.lights ? 1 : 0) + ";ac=" + (S.ac ? 1 : 0) + ";temp=" + S.temp + ";tv=" + (S.tv ? 1 : 0) + ";win=" + (S.win ? 1 : 0) + ";display=" + ds;
+    if (SAVE_STATE) { f = el(SAVE_STATE); if (f) f.value = st; }
+    if (SAVE_KW) { f = el(SAVE_KW); if (f) f.value = kw.toFixed(2); }
+    if (SAVE_LOG) { f = el(SAVE_LOG); if (f) f.value = log.join(";"); }
+  }
+  function record(label) {
+    log.push(((Date.now() - t0) / 1000).toFixed(1) + ":" + label);
+    el("lrCount").textContent = log.length + L.events;
+  }
+  var PIN = { lights: "lrPinLights", tv: "lrPinTv", ac: "lrPinAc", win: "lrPinWin" };
+  function bump(name) {
+    all(".lr-pin.hint").forEach(function (p) { p.classList.remove("hint"); });
+    var p = el(PIN[name]); if (!p) return;
+    p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump");
+  }
+  var taskStarted = !TASK_MODE, taskDone = false, taskT0 = 0, firstT = 0, actions = 0, toastT = 0;
+  function toast(msg) {
+    var n = el("lrToast"); n.textContent = msg; n.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(function () { n.classList.remove("show"); }, 2600);
+  }
+  function secs(t) { return t ? ((t - taskT0) / 1000).toFixed(1) : ""; }
+  function saveTask(done) {
+    if (!SAVE_TASK) return;
+    var f = el(SAVE_TASK); if (!f) return;
+    var kw = energy(S);
+    f.value = "done=" + (done ? 1 : 0) + ";secs=" + secs(done ? Date.now() : 0) + ";first=" + secs(firstT) +
+      ";actions=" + actions + ";kw=" + kw.toFixed(2) + ";state=" + state4(kw) + ";success=" + (state4(kw) === "normal" ? 1 : 0) + ";outcome=" + { normal: "correct", high: "not_enough", low: "too_far", off: "too_far" }[state4(kw)] +
+      ";win=" + (S.win ? 1 : 0) + ";temp=" + S.temp + ";lights=" + (S.lights ? 1 : 0) + ";tv=" + (S.tv ? 1 : 0) + ";ac=" + (S.ac ? 1 : 0);
+  }
+  function act(name) {
+    if (busy) return;
+    if (TASK_MODE) {
+      if (taskDone || !taskStarted) return;
+      if (name === "ac" ? (COMFORT_AC ? S.ac : false) : false) { toast(L.keepAc); record("ac-blocked"); return; }
+      actions++;
+      if (!firstT) firstT = Date.now();
+    }
+    if (name === "temp-") { S.temp = Math.max(18, S.temp - 1); record("temp" + S.temp); bump("ac"); }
+    else if (name === "temp+") { S.temp = Math.min(28, S.temp + 1); record("temp" + S.temp); bump("ac"); }
+    else { S[name] = !S[name]; record(name + (S[name] ? "1" : "0")); bump(name); }
+    render();
+  }
+  function applyReadout() {
+    var on = SHOW_CLOSEUP ? !el("lrHide").checked : false;
+    el("lrClose").style.display = on ? "" : "none";
+  }
+
+  // ---------- wire up ----------
+  root.setAttribute("dir", "ltr");
+  all("[data-t]").forEach(function (n) { n.textContent = L[n.getAttribute("data-t")]; });
+  el("lrCloseL").textContent = L.closeL;
+  all(".ihd-title").forEach(function (n) { n.textContent = ""; });
+  all(".ihd-trend").forEach(function (n) { n.textContent = ""; });
+  el("lrHideL").textContent = L.hide; el("lrCopy").textContent = L.copy; el("lrClear").textContent = L.clear;
+  el("lrCount").textContent = "0" + L.events;
+  el("lrDoneRow").style.display = TASK_MODE ? "" : "none";
+  el("lrStart").style.display = TASK_MODE ? "" : "none";
+  
+  el("lrStartBtn").textContent = L.start; el("lrDone").textContent = L.done; el("lrThanks").textContent = L.thanks;
+  el("lrDone").disabled = true;
+  if (TASK_MODE) { if (el("lrLed")) el("lrLed").parentNode.style.display = "none"; }
+  el("lrTools").style.display = RESEARCHER_TOOLS ? "" : "none";
+  all("[data-act]").forEach(function (b) {
+    var a = b.getAttribute("data-act");
+    if (b.className.indexOf("lr-hot") > -1) b.setAttribute("aria-label", L[a]);
+    b.addEventListener("click", function () { act(a); });
+  });
+  el("lrTDown").addEventListener("click", function () { act("temp-"); });
+  el("lrTUp").addEventListener("click", function () { act("temp+"); });
+  el("lrHide").addEventListener("change", applyReadout);
+  el("lrCopy").addEventListener("click", function () {
+    var text = "seconds,action\n" + log.map(function (r) { return r.replace(":", ","); }).join("\n"), btn = this;
+    function fallback() { var box = el("lrCopyBox"); box.value = text; box.hidden = false; box.focus(); box.select(); }
+    try { navigator.clipboard.writeText(text).then(function () { btn.textContent = L.copied; setTimeout(function () { btn.textContent = L.copy; }, 1400); }, fallback); }
+    catch (e) { fallback(); }
+  });
+  el("lrClear").addEventListener("click", function () { log = []; t0 = Date.now(); el("lrCount").textContent = "0" + L.events; el("lrCopyBox").hidden = true; });
+  el("lrStartBtn").addEventListener("click", function () {
+    taskStarted = true; taskT0 = Date.now(); t0 = taskT0; log = [];
+    el("lrStart").style.display = "none"; el("lrDone").disabled = false;
+    record("start"); saveTask(false);
+  });
+  el("lrDone").addEventListener("click", function () {
+    if (taskDone) return;
+    taskDone = true; record("done"); saveTask(true); save(energy(S), toV(energy(S)));
+    root.classList.add("locked"); el("lrDone").disabled = true; el("lrThanks").hidden = false;
+  });
+  // gauge for "normal": a light band from LOW_MAX_KW to NORMAL_MAX_KW on a dark track, with a label under it
+  var GAUGE_MAX_KW = 3.2;
+  (function () {
+    var a = (100 * LOW_MAX_KW / GAUGE_MAX_KW).toFixed(1) + "%", b = (100 * NORMAL_MAX_KW / GAUGE_MAX_KW).toFixed(1) + "%";
+    all(".ihd-bar").forEach(function (bar) {
+      bar.style.background = "linear-gradient(90deg,#2b3439 0," + "#2b3439 " + a + ",#dfe7ea " + a + ",#dfe7ea " + b + ",#2b3439 " + b + ")";
+      var lab = document.createElement("span"); lab.className = "ihd-nl"; lab.textContent = L.gaugeL;
+      lab.style.left = ((LOW_MAX_KW + NORMAL_MAX_KW) / 2 / GAUGE_MAX_KW * 100).toFixed(1) + "%"; bar.appendChild(lab);
+    });
+  })();
+  // hide the SoSci question that stores the result (it only holds data)
+  (function (id) { var f = id ? el(id) : null; if (!f) return; var n = f; while (n.parentNode && !n.parentNode.contains(root)) n = n.parentNode; n.style.display = "none"; })(SAVE_TASK);
+  applyReadout();
+  render();
+})();
+</script>
+</div><div class="row"><button class="btn" type="button" onclick="location.reload()">Restart task</button><span class="note">Review copy: works like the survey page but saves nothing. Use headphones or speakers for sound.</span><span class="nav"><a href="sound-check.html">← Previous</a><a href="visual-abstract.html">Next →</a></span></div></main></body></html>
