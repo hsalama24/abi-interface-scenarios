@@ -434,18 +434,17 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
       });
     });
   }
-  function keyNote(t, m, vel) {   // soft electric-piano style note
-    var ctx = A.ctx, f = hz(m), c = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain(), out = g;
-    c.type = "sine"; c.frequency.value = f; mod.type = "sine"; mod.frequency.value = f * 2;
-    mg.gain.setValueAtTime(f * 0.9, t); mg.gain.exponentialRampToValueAtTime(f * 0.05, t + 0.6);
-    mod.connect(mg); mg.connect(c.frequency);
+  function keyNote(t, m, vel) {   // soft, warm single note (no bell or chime overtones): gentle attack, mid register
+    var ctx = A.ctx, f = hz(m), c = ctx.createOscillator(), c2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), out = g;
+    c.type = "triangle"; c.frequency.value = f; c2.type = "sine"; c2.frequency.value = f; c2.detune.value = 6;
+    lp.type = "lowpass"; lp.frequency.value = Math.min(1400, f * 2.5); lp.Q.value = 0.3;
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.06 * vel, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
-    c.connect(g);
-    if (ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = (Math.random() * 2 - 1) * 0.4; g.connect(p); out = p; }
+    g.gain.linearRampToValueAtTime(0.055 * vel, t + 0.14);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+    c.connect(lp); c2.connect(lp); lp.connect(g);
+    if (ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = (Math.random() * 2 - 1) * 0.3; g.connect(p); out = p; }
     out.connect(A.keyLP);
-    c.start(t); mod.start(t); c.stop(t + 2.3); mod.stop(t + 2.3);
+    c.start(t); c2.start(t); c.stop(t + 1.9); c2.stop(t + 1.9);
   }
   function bassNote(t, m, dur, amp) {
     var ctx = A.ctx, o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
@@ -482,8 +481,8 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
       for (var k = 0; (isLow ? 1 : 2) > k; k++) {
         var chance = isLow ? 0.45 : 0.14 + 0.14 * L2.calm + 0.55 * e;   // Low: one slow note at a time
         if (Math.random() > 1 - chance) {
-          var tones = A.chord.slice(1), m = tones[Math.floor(Math.random() * tones.length)] + 12;
-          if (Math.random() > 0.6) m += 12;
+          var tones = A.chord.slice(1), m = tones[Math.floor(Math.random() * tones.length)];
+          if (60 > m) m += 12;   // keep notes in the middle register (no high, bell-like octave)
           keyNote(t + k * beatLen / 2 + Math.random() * 0.02, m, 0.6 + 0.4 * Math.random());
         }
       }
@@ -496,7 +495,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
     var v = mv, now = A.ctx.currentTime, on = v > 0.004, L2 = levels(v);
     A.master.gain.setTargetAtTime(soundOn ? (on ? 0.55 + 0.15 * L2.calm + 0.75 * L2.e : 0) : 0, now, 0.8);
     A.padLP.frequency.setTargetAtTime(800 + 300 * L2.calm + 1600 * L2.e, now, 1);
-    A.keyLP.frequency.setTargetAtTime(2200 + 1800 * L2.e, now, 1);
+    A.keyLP.frequency.setTargetAtTime(1500 + 900 * L2.e, now, 1);
   }
   function setSound(on) {
     if (on) {
