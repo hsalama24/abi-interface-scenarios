@@ -34,7 +34,7 @@ a{color:inherit}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body><div class="top"><b>ABI study · review copies</b><nav class="nav" aria-label="Pages"><a href="index.html">Overview</a><a href="sound-check.html">Audio check</a><a href="baseline.html">Classic · Numerical display</a><a href="visual-abstract.html">Visual · LED light strip</a><a href="visual-literal.html" aria-current="page">Visual · Bar graph</a><a href="auditory-abstract.html">Auditory · Ambient music</a><a href="auditory-literal.html">Auditory · Sound warning</a><a href="combined.html">Combined · Ambient music &amp; LED lights</a></nav></div><main class="wrap"><div class="meta"><div><span>What it shows</span>A wall-mounted bar of lights: more cells light up as use rises; soft green (Low), soft yellow (Normal), soft red (High).</div><div><span>Who sees it</span>Set B</div></div><div class="stage">
-<div style="margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #d9dfe2;color:#172126"><div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#c96f00">Step 1 of 2 · Task</div><h2 style="margin:4px 0 2px;font-size:22px;line-height:1.3;font-weight:700">Visual Interface (Bar Graph)</h2><div style="font-size:15px;color:#5a6870">Use the interface to bring the room’s energy level back to Normal.</div></div><div style="border:2px solid #c96f00;border-left:8px solid #c96f00;background:#fff7ec;border-radius:10px;padding:14px 18px;margin:12px 0"><p style="margin:0 0 10px;font-size:16px;line-height:1.55">You are a resident of this apartment and are responsible for managing its energy use. It’s a hot afternoon in your city and your living room is using more energy than usual.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">Observe the interface to find out the room’s current energy level.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">The Energy Levels range from Off - Low - <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span> and High. <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span> means close to your usual use.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55"><b>TASK:</b> Use the buttons to change the room settings (open/close the window, switch on/off the lights, the AC or the TV) until the interface shows that the energy level is back to <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span>.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">When you are done, select <b>I’m done</b>.</p><p style="margin:0;font-size:16px;line-height:1.55"><span style="font-size:1.15em" aria-hidden="true">⏱️</span> The task is timed.</p></div>
+<div style="margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #d9dfe2;color:#172126"><div style="font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#c96f00">Step 1 of 2 · Task</div><h2 style="margin:4px 0 2px;font-size:22px;line-height:1.3;font-weight:700">Visual Interface (Bar Graph)</h2><div style="font-size:15px;color:#5a6870">Use the interface to bring the room’s energy level back to Normal.</div></div><div style="border:2px solid #c96f00;border-left:8px solid #c96f00;background:#fff7ec;border-radius:10px;padding:14px 18px;margin:12px 0"><p style="margin:0 0 10px;font-size:16px;line-height:1.55">You are a resident of this apartment and are responsible for managing its energy use. It’s a hot afternoon in your city and your living room is using more energy than usual.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">Observe the interface to find out the room’s current energy level.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">The Energy Levels range from Off - Low - <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span> and High. <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span> means close to your usual use.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55"><b>TASK:</b> Use the buttons to change the room settings (open/close the window, switch on/off the lights, the AC or the TV, or change the heater setting) until the interface shows that the energy level is back to <span style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Normal</span>.</p><p style="margin:0 0 10px;font-size:16px;line-height:1.55">When you are done, select <b>I’m done</b>.</p><p style="margin:0;font-size:16px;line-height:1.55"><span style="font-size:1.15em" aria-hidden="true">⏱️</span> The task is timed.</p></div>
 
 <!-- LED Bar Room Simulator (Visual – Literal), TASK version, for SoSci Survey. Paste into a text element of type "HTML code".
      Four states: Off / Low / Normal / High (overconsumption). Participants start at High and bring energy use back to Normal.
@@ -76,6 +76,9 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
 .lroom .lr-win.open .lr-pane{transform:scaleX(0)}
 .lroom .lr-heat{background-repeat:repeat-x;background-size:50% 100%;animation:lrHeat 3s linear infinite}
 @keyframes lrHeat{from{background-position:0 0}to{background-position:100% 0}}
+.lroom .lr-rise{background-repeat:repeat-y;background-size:100% 50%;animation:lrRise 2.4s linear infinite;transition:opacity .6s}
+@keyframes lrRise{from{background-position:0 100%}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.lroom .lr-rise{animation:none}}
 /* LED */
 .lroom .lr-glow{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .lroom .lr-glow img{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -175,6 +178,9 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
 <button type="button" class="lr-hot" data-act="lights" tabindex="-1" style="left:32%;top:14%;width:12.5%;height:12%"></button>
 <button type="button" class="lr-hot" data-act="ac" tabindex="-1" style="left:60.8%;top:26%;width:10.6%;height:11.5%"></button>
 <button type="button" class="lr-hot" data-act="tv" tabindex="-1" style="left:53.3%;top:39.3%;width:14.6%;height:24.4%"></button>
+<svg class="lr-heater" viewBox="0 0 1774 887" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible"><defs><filter id="htBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter><filter id="htSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><radialGradient id="htGlowG"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".9"/><stop offset=".55" stop-color="#ff6a2a" stop-opacity=".35"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient><linearGradient id="htFin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9d6cf"/><stop offset=".45" stop-color="#f7f5f1"/><stop offset="1" stop-color="#bdb9b1"/></linearGradient><linearGradient id="htBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f2ee"/><stop offset="1" stop-color="#cbc7bf"/></linearGradient></defs><ellipse cx="1687.0" cy="775.2" rx="88" ry="13" fill="#2a2420" opacity=".28" filter="url(#htSoft)"/><ellipse id="lrHtGlow" cx="1687.0" cy="675.9" rx="120" ry="125" fill="url(#htGlowG)" filter="url(#htBlur)" opacity="0" style="transition:opacity .6s"/><rect x="1611.0" y="742.7" width="34" height="7" rx="3" fill="#3b3a38"/><circle cx="1616.0" cy="752.7" r="6" fill="#232221"/><circle cx="1640.0" cy="752.7" r="6" fill="#232221"/><rect x="1699.0" y="767.4" width="34" height="7" rx="3" fill="#3b3a38"/><circle cx="1704.0" cy="777.4" r="6" fill="#232221"/><circle cx="1728.0" cy="777.4" r="6" fill="#232221"/><polygon points="1616.0,596.1 1730.0,614.1 1730.0,622.1 1616.0,604.1" fill="#9c988f"/><polygon points="1616.0,716.3 1730.0,746.7 1730.0,754.7 1616.0,724.3" fill="#9c988f"/><polygon points="1613.6,593.7 1616.6,587.7 1620.5,589.1 1623.5,595.1 1623.5,728.5 1620.5,734.5 1616.6,731.7 1613.6,725.7" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><polygon points="1626.7,595.6 1629.7,589.6 1633.6,591.0 1636.6,597.0 1636.6,732.1 1633.6,738.1 1629.7,735.4 1626.7,729.4" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><polygon points="1639.8,597.5 1642.8,591.5 1646.8,592.9 1649.8,598.9 1649.8,735.8 1646.8,741.8 1642.8,739.0 1639.8,733.0" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><polygon points="1652.9,599.4 1655.9,593.4 1659.9,594.8 1662.9,600.8 1662.9,739.5 1659.9,745.5 1655.9,742.7 1652.9,736.7" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><polygon points="1666.0,601.3 1669.0,595.3 1673.0,596.7 1676.0,602.7 1676.0,743.2 1673.0,749.2 1669.0,746.4 1666.0,740.4" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><polygon points="1679.1,603.2 1682.1,597.2 1686.1,598.6 1689.1,604.6 1689.1,746.8 1686.1,752.8 1682.1,750.0 1679.1,744.0" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><polygon points="1692.2,605.1 1695.2,599.1 1699.2,600.5 1702.2,606.5 1702.2,750.5 1699.2,756.5 1695.2,753.7 1692.2,747.7" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><polygon points="1705.4,607.0 1708.4,601.0 1712.3,602.4 1715.3,608.4 1715.3,754.2 1712.3,760.2 1708.4,757.4 1705.4,751.4" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><polygon points="1718.5,608.9 1721.5,602.9 1725.4,604.3 1728.4,610.3 1728.4,757.8 1725.4,763.8 1721.5,761.0 1718.5,755.0" fill="url(#htFin)" stroke="#a8a49c" stroke-width="1"/><g id="lrHtWarm" opacity="0" style="transition:opacity .6s"><polygon points="1613.6,593.7 1616.6,587.7 1620.5,589.1 1623.5,595.1 1623.5,728.5 1620.5,734.5 1616.6,731.7 1613.6,725.7" fill="#ff7a3c"/><polygon points="1626.7,595.6 1629.7,589.6 1633.6,591.0 1636.6,597.0 1636.6,732.1 1633.6,738.1 1629.7,735.4 1626.7,729.4" fill="#ff7a3c"/><polygon points="1639.8,597.5 1642.8,591.5 1646.8,592.9 1649.8,598.9 1649.8,735.8 1646.8,741.8 1642.8,739.0 1639.8,733.0" fill="#ff7a3c"/><polygon points="1652.9,599.4 1655.9,593.4 1659.9,594.8 1662.9,600.8 1662.9,739.5 1659.9,745.5 1655.9,742.7 1652.9,736.7" fill="#ff7a3c"/><polygon points="1666.0,601.3 1669.0,595.3 1673.0,596.7 1676.0,602.7 1676.0,743.2 1673.0,749.2 1669.0,746.4 1666.0,740.4" fill="#ff7a3c"/><polygon points="1679.1,603.2 1682.1,597.2 1686.1,598.6 1689.1,604.6 1689.1,746.8 1686.1,752.8 1682.1,750.0 1679.1,744.0" fill="#ff7a3c"/><polygon points="1692.2,605.1 1695.2,599.1 1699.2,600.5 1702.2,606.5 1702.2,750.5 1699.2,756.5 1695.2,753.7 1692.2,747.7" fill="#ff7a3c"/><polygon points="1705.4,607.0 1708.4,601.0 1712.3,602.4 1715.3,608.4 1715.3,754.2 1712.3,760.2 1708.4,757.4 1705.4,751.4" fill="#ff7a3c"/><polygon points="1718.5,608.9 1721.5,602.9 1725.4,604.3 1728.4,610.3 1728.4,757.8 1725.4,763.8 1721.5,761.0 1718.5,755.0" fill="#ff7a3c"/></g><polygon points="1732.0,614.8 1762.0,619.8 1762.0,762.6 1732.0,754.0" fill="url(#htBox)" stroke="#9f9b93" stroke-width="1.2"/><circle cx="1747.0" cy="644.3" r="8.5" fill="#55595c" stroke="#2f3234" stroke-width="1.5"/><line x1="1747.0" y1="644.3" x2="1751.0" y2="639.3" stroke="#e8e6e1" stroke-width="2" stroke-linecap="round"/><circle id="lrHtD1" cx="1747.0" cy="677.9" r="4" fill="#5b6368" style="transition:fill .3s"/><circle id="lrHtD2" cx="1747.0" cy="696.4" r="4" fill="#5b6368" style="transition:fill .3s"/><circle id="lrHtD3" cx="1747.0" cy="714.9" r="4" fill="#5b6368" style="transition:fill .3s"/><circle id="lrHtLamp" cx="1747.0" cy="741.8" r="4.5" fill="#3a3f42" style="transition:fill .3s"/></svg>
+<div class="lr-box lr-rise" id="lrHtAir" style="left:91.2%;top:54.9%;width:7.9%;height:12%;opacity:0"></div>
+<button type="button" class="lr-hot" data-act="heat" tabindex="-1" style="left:90.5%;top:64.9%;width:9.3%;height:25.1%"></button>
 <button type="button" class="lr-hot" data-act="win" tabindex="-1" style="left:17%;top:38%;width:21%;height:21%"></button>
 
 <button type="button" class="lr-pin hint" id="lrPinLights" data-act="lights" style="left:38.1%;top:28.5%"><span class="ic" data-icon="bulb"></span><span data-t="lights"></span><span class="st"></span></button>
@@ -185,6 +191,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
 </span>
 <button type="button" class="lr-pin hint" id="lrPinTv" data-act="tv" style="left:60.6%;top:68.5%"><span class="ic" data-icon="tv"></span><span data-t="tv"></span><span class="st"></span></button>
 <button type="button" class="lr-pin hint" id="lrPinWin" data-act="win" style="left:27.7%;top:60.5%"><span class="ic" data-icon="win"></span><span data-t="win"></span><span class="st"></span></button>
+<button type="button" class="lr-pin hint" id="lrPinHeat" data-act="heat" style="left:84%;top:85%"><span class="ic" data-icon="heater"></span><span data-t="heat"></span><span class="st"></span></button>
 
 <div class="lr-toast" id="lrToast" role="status"></div>
 <div class="lr-start" id="lrStart"><button type="button" class="lr-startbtn" id="lrStartBtn"></button></div>
@@ -218,20 +225,22 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
   var SAVE_LOG = "";            // optional: internal variable ID for every action with its time
 
   // ---------- energy model (kW) ----------
-  var KW = { lights: 0.15, tv: 0.12, ac: 1.1 };   // AC figure is at 24 degrees
+  var KW = { lights: 0.15, tv: 0.12, ac: 1.1 };
+  var HEAT_KW = [0, 0.8, 1.2, 2.0];                // oil heater: off, setting 1, 2, 3 (kW)   // AC figure is at 24 degrees
   var WINDOW_PENALTY = 0.9;                        // extra AC load while a window is open
   var USUAL = 1.4;                                 // a typical afternoon for this home
   // night: true = evening light, false = daylight, null = keep the current time of day
   var PRESETS = {
-    hot:   { night: false, lights: true, tv: true, ac: true, win: true, temp: 20 },
-    night: { night: true, lights: true, tv: true, ac: true, win: false, temp: 24 },
-    off:   { night: null, lights: false, tv: false, ac: false, win: false, temp: 24 }
+    hot:   { night: false, lights: true, tv: true, ac: true, win: true, temp: 20, heat: 3 },
+    night: { night: true, lights: true, tv: true, ac: true, win: false, temp: 24, heat: 0 },
+    off:   { night: null, lights: false, tv: false, ac: false, win: false, temp: 24, heat: 0 }
   };
   function energy(s) {
     var kw = 0;
     if (s.lights) kw += KW.lights;
     if (s.tv) kw += KW.tv;
     if (s.ac) { kw += KW.ac * (1 + (24 - s.temp) * 0.07); if (s.win) kw += WINDOW_PENALTY; }
+    kw += HEAT_KW[s.heat || 0];
     return kw;
   }
   // ---------- four energy states ----------
@@ -241,7 +250,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
   function toV(kw) { return { off: 0, low: 0.25, normal: 0.5, high: 1 }[state4(kw)]; }   // 0 = off, 0.25 = low, 0.5 = normal, 1 = high
 
   var TXT = {
-    en: { lights: "Lights", tv: "TV", ac: "AC", win: "Window", on: "On", offS: "Off", open: "Open", closed: "Closed",
+    en: { lights: "Lights", tv: "TV", ac: "AC", win: "Window", heat: "Heater", heatSet: "Setting", on: "On", offS: "Off", open: "Open", closed: "Closed",
           scenes: "Scenes", hot: "Afternoon", night: "Night", off: "All off",
           ihdTitle: "Home energy", ihdTrend: "Last minute", ihdNone: "Nothing on", closeL: "Close-up of the wall display", am: "3:10 PM", pm: "9:30 PM",
           b0: "nothing on", b1: "usual", b2: "+85%", vs: "vs usual", none: "No use", normalS: "Normal", lowS: "Low", high: "High",
@@ -283,6 +292,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
     tv: "M3 6h18v12H3zM8 21h8M12 18v3",
     ac: "M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2",
     win: "M4 3h16v18H4zM12 3v18M4 12h16",
+    heater: "M4 7v10M8 6v12M12 6v12M16 6v12M20 7v10M3 9h18M3 15h18M7 21v-3M17 21v-3",
     sun: "M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
     alert: "M12 3l10 18H2zM12 10v5M12 18v.5",
     power: "M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0",
@@ -295,10 +305,19 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
     n.style.backgroundImage = icon(n.getAttribute("data-icon"), "rgb(23,33,38)");
   });
   el("lrAir").style.backgroundImage = "url(\"" + waves(true, "rgb(120,170,220)") + "\")";
+  el("lrHtAir").style.backgroundImage = "url(\"" + waves(true, "rgb(240,130,70)") + "\")";
+  function drawHeater() {   // glow, warm fins, rising heat and setting lights grow with the setting
+    var h = S.heat || 0;
+    el("lrHtGlow").style.opacity = [0, 0.35, 0.55, 0.8][h];
+    el("lrHtWarm").style.opacity = [0, 0.12, 0.2, 0.3][h];
+    el("lrHtAir").style.opacity = [0, 0.35, 0.5, 0.7][h];
+    el("lrHtLamp").style.fill = h ? "#ff5a2a" : "#3a3f42";
+    for (var i = 1; 4 > i; i++) el("lrHtD" + i).style.fill = h >= i ? "#ffb347" : "#5b6368";
+  }
   el("lrHeat").style.backgroundImage = "url(\"" + waves(false, "rgb(235,150,70)") + "\")";
 
   // ---------- state ----------
-  function clone(a) { return { night: !!a.night, lights: a.lights, ac: a.ac, tv: a.tv, win: a.win, temp: a.temp }; }
+  function clone(a) { return { night: !!a.night, lights: a.lights, ac: a.ac, tv: a.tv, win: a.win, temp: a.temp, heat: a.heat || 0 }; }
   var S = clone(PRESETS[START] || PRESETS.normal), t0 = Date.now(), log = [], busy = false, prevTv = S.tv;
 
   function stateOf(v) { return v > 0.75 ? "high" : (v > 0.4 ? "normal" : (v > 0.004 ? "low" : "none")); }
@@ -407,13 +426,15 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
     pin("lrPinTv", S.tv, S.tv ? L.on : L.offS);
     pin("lrPinAc", S.ac, S.ac ? S.temp + "°C" : L.offS);
     pin("lrPinWin", S.win, S.win ? L.open : L.closed);
+    pin("lrPinHeat", S.heat > 0, S.heat ? L.heatSet + " " + S.heat : L.offS);
+    drawHeater();
     // LED bar
     barState = state4(kw); litTarget = cellsFor(v); paintBar();
     if (!stepT) stepBar();
     save(kw, v);
   }
   function save(kw, v) {
-    var f, ds = stateOf(v), st = "night=" + (S.night ? 1 : 0) + ";lights=" + (S.lights ? 1 : 0) + ";ac=" + (S.ac ? 1 : 0) + ";temp=" + S.temp + ";tv=" + (S.tv ? 1 : 0) + ";win=" + (S.win ? 1 : 0) + ";bar=" + ds + ";cells=" + cellsFor(v);
+    var f, ds = stateOf(v), st = "night=" + (S.night ? 1 : 0) + ";lights=" + (S.lights ? 1 : 0) + ";ac=" + (S.ac ? 1 : 0) + ";temp=" + S.temp + ";tv=" + (S.tv ? 1 : 0) + ";win=" + (S.win ? 1 : 0) + ";heat=" + (S.heat || 0) + ";bar=" + ds + ";cells=" + cellsFor(v);
     if (SAVE_STATE) { f = el(SAVE_STATE); if (f) f.value = st; }
     if (SAVE_KW) { f = el(SAVE_KW); if (f) f.value = kw.toFixed(2); }
     if (SAVE_LOG) { f = el(SAVE_LOG); if (f) f.value = log.join(";"); }
@@ -422,7 +443,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
     log.push(((Date.now() - t0) / 1000).toFixed(1) + ":" + label);
     el("lrCount").textContent = log.length + L.events;
   }
-  var PIN = { lights: "lrPinLights", tv: "lrPinTv", ac: "lrPinAc", win: "lrPinWin" };
+  var PIN = { lights: "lrPinLights", tv: "lrPinTv", ac: "lrPinAc", win: "lrPinWin", heat: "lrPinHeat" };
   function bump(name) {
     all(".lr-pin.hint").forEach(function (p) { p.classList.remove("hint"); });
     var p = el(PIN[name]); if (!p) return;
@@ -440,7 +461,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
     var kw = energy(S);
     f.value = "done=" + (done ? 1 : 0) + ";secs=" + secs(done ? Date.now() : 0) + ";first=" + secs(firstT) +
       ";actions=" + actions + ";kw=" + kw.toFixed(2) + ";state=" + state4(kw) + ";success=" + (state4(kw) === "normal" ? 1 : 0) + ";outcome=" + { normal: "correct", high: "not_enough", low: "too_far", off: "too_far" }[state4(kw)] +
-      ";win=" + (S.win ? 1 : 0) + ";temp=" + S.temp + ";lights=" + (S.lights ? 1 : 0) + ";tv=" + (S.tv ? 1 : 0) + ";ac=" + (S.ac ? 1 : 0);
+      ";win=" + (S.win ? 1 : 0) + ";heat=" + (S.heat || 0) + ";temp=" + S.temp + ";lights=" + (S.lights ? 1 : 0) + ";tv=" + (S.tv ? 1 : 0) + ";ac=" + (S.ac ? 1 : 0);
   }
   function act(name) {
     if (busy) return;
@@ -452,6 +473,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
     }
     if (name === "temp-") { S.temp = Math.max(18, S.temp - 1); record("temp" + S.temp); bump("ac"); }
     else if (name === "temp+") { S.temp = Math.min(28, S.temp + 1); record("temp" + S.temp); bump("ac"); }
+    else if (name === "heat") { S.heat = ((S.heat || 0) + 1) % 4; record("heat" + S.heat); bump("heat"); }
     else { S[name] = !S[name]; record(name + (S[name] ? "1" : "0")); bump(name); }
     render();
   }
