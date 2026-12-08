@@ -262,7 +262,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
   function toV(kw) { return { off: 0, low: 0.25, normal: 0.5, high: 1 }[state4(kw)]; }   // 0 = off, 0.25 = low, 0.5 = normal, 1 = high
 
   var TXT = {
-    en: { lights: "Lights", tv: "TV", ac: "AC", win: "Window", heat: "Heater", heatSet: "Setting", heatLv: ["Off", "Low", "High"], on: "On", offS: "Off", open: "Open", closed: "Closed",
+    en: { lights: "Lights", tv: "TV", ac: "AC", win: "Window", heat: "Heater", heatSet: "Setting", heatLv: ["Off", "Low", "High"], needDone: "Please press \u201cI\u2019m done\u201d before continuing to the next page.", needStart: "Please press \u201cStart the task\u201d, complete the task, then press \u201cI\u2019m done\u201d before continuing.", on: "On", offS: "Off", open: "Open", closed: "Closed",
           scenes: "Scenes", hot: "Afternoon", night: "Night", off: "All off",
           led: "LED strip:", offC: "Off", white: "White", red: "Red",
           b0: "nothing on", b1: "usual", b2: "+85%", vs: "vs usual", none: "No use", normalS: "Normal", lowS: "Low", high: "High",
@@ -491,10 +491,33 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th,td{te
     el("lrStart").style.display = "none"; el("lrDone").disabled = false;
     record("start"); saveTask(false);
   });
+  if (SAVE_TASK) {   // "I'm done" is required: block the survey's Next button until the task is finished
+    var nagT = 0;
+    function needDone(ev) {
+      if (taskDone) return false;
+      var b = ev.submitter || ev.target, id = b ? ((b.id || "") + " " + (b.name || "") + " " + (b.className || "")) : "";
+      if (/back/i.test(id)) return false;
+      ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      var t = el("lrThanks"); t.textContent = taskStarted ? L.needDone : L.needStart; t.style.color = "#b3261e"; t.hidden = false;
+      clearTimeout(nagT); nagT = setTimeout(function () { if (!taskDone) t.hidden = true; }, 6000);
+      try { el("lrDoneRow").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { el("lrDoneRow").scrollIntoView(); }
+      record("next-blocked");
+      return true;
+    }
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button, input") : null;
+      if (!b || root.contains(b)) return;
+      var tp = (b.getAttribute("type") || (b.tagName === "BUTTON" ? "submit" : "")).toLowerCase();
+      if (tp === "submit" || b.id === "buttonNext") needDone({ target: b, preventDefault: function () { ev.preventDefault(); }, stopPropagation: function () { ev.stopPropagation(); }, stopImmediatePropagation: function () { ev.stopImmediatePropagation(); } });
+    }, true);
+    var frm = root.closest ? root.closest("form") : null;
+    if (!frm) frm = document.forms[0];
+    if (frm) frm.addEventListener("submit", needDone, true);
+  }
   el("lrDone").addEventListener("click", function () {
     if (taskDone) return;
     taskDone = true; record("done"); saveTask(true); save(energy(S), toV(energy(S)));
-    root.classList.add("locked"); el("lrDone").disabled = true; el("lrThanks").hidden = false;
+    root.classList.add("locked"); el("lrDone").disabled = true; el("lrThanks").textContent = L.thanks; el("lrThanks").style.color = ""; el("lrThanks").hidden = false;
   });
   el("lrB0").textContent = L.b0; el("lrB1").textContent = L.b1; el("lrB2").textContent = L.b2;
   el("lrLed").textContent = L.led;
